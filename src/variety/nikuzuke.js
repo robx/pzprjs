@@ -135,6 +135,13 @@
 			return this.board.cols * this.board.rows;
 		}
 	},
+	Cross: {
+		posthook: {
+			ques: function() {
+				this.board.isStale = true;
+			}
+		}
+	},
 	CellList: {
 		singleQnumCell: true
 	},
