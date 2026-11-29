@@ -3,6 +3,7 @@ node_modules
 .DS_Store
 .eslintcache
 git.json
+.env
 
 .vercel
 .nyc_output
