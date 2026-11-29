@@ -59,6 +59,7 @@ for (var key in result) {
 		});
 	}
 
+	txt = txt.trimEnd();
 	result[key] = txt;
 }
 
