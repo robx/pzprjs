@@ -173,7 +173,7 @@ ui.keypopup = {
 		minarism: [10, 10],
 		trainstations: [124, 0],
 		turnrun: [124, 0],
-		wafusuma: [10, 0],
+		wafusuma: [10, 10],
 		kuroclone: [10, 0],
 		martini: [10, 0],
 		simplegako: [10, 10],
