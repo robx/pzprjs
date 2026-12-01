@@ -617,5 +617,5 @@ nikuzuke: |-
   Draw lines over the dotted lines to divide the board into regions.
   1. Each region contains exactly one number. A number indicates the size of the region, in cells.
   2. A line of cells must be part of the same region.
-  3. If two cells are connected by a diagonal line, they are part of the same region even if no orthogonal path exists between them. All diagonal lines are given.
+  3. If two cells are connected by a given diagonal line, they are part of the same region even if no orthogonal path exists between them.
   4. If two diagonal lines intersect, both lines must belong to different regions.

@@ -919,7 +919,7 @@
     "bdCrossUnder.heavydots": "黒丸から出ている線が2本以下です。",
     "cs1x1.cityspace": "",
     "cxNoLine": "",
-    "ceDirection.turnrun": "",
+    "ceDirection.turnrun": "数字と出た線の長さが違います。",
     "bdCrossUnderWhite.heavydots": "白丸から出ている線が3本以下です。",
     "nmOrder.numcity": "",
     "cxOverlap.diamond": "",
@@ -995,5 +995,15 @@
     "arHatenaNe.lring": "？から出ている二つの線分の差が1ではありません。",
     "ceNoMouth.mrokmrno": "口がない顔が配置されています。",
     "ceWrongSmile.mrokmrno": "「NO」の横に🙂があります。",
-    "ceWrongFrown.mrokmrno": "「OK」の隣に🙁があります。"
+    "ceWrongFrown.mrokmrno": "「OK」の隣に🙁があります。",
+    "bdUnused.nikuzuke": "線が同じブロックを分断しています。",
+    "bkNoNum.uto": "ヒントのない領域があります。",
+    "bkNumGe2.uto": "1つの領域に2つ以上のヒントが入っています。",
+    "bkUtoNe1": "黒いヒントのある領域が凹の形になっていません。",
+    "bkUtoNe2": "灰色のヒントのある領域が長方形になっていません。",
+    "bkUtoNe3": "白いヒントのある領域が凸の形になっていません。",
+    "bkUtoSizeNe1": "凹の形にある数字が、領域を覆う長方形と凹んだ部分の長方形の面積と等しくありません。",
+    "bkUtoSizeNe2": "長方形にある数字が領域の面積と等しくありません。",
+    "bkUtoSizeNe3": "凸の形にある数字が、領域を作る2つの長方形の面積と等しくありません。",
+    "bkUtoNone": "領域の形が凹凸口のいずれでもありません。"
 }
