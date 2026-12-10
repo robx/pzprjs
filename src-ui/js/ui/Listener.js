@@ -81,12 +81,23 @@ ui.listener = {
 			result = true;
 		if (kc.keydown) {
 			/* TimerでUndo/Redoする */
-			if (c === "ctrl+z" || c === "meta+z") {
+			if (c === "ctrl+z") {
 				ut.startUndo();
 				result = false;
 			}
-			if (c === "ctrl+y" || c === "meta+y") {
+			if (c === "ctrl+y") {
 				ut.startRedo();
+				result = false;
+			}
+			/* macOS never sends keyup for Z/Y released while Cmd is held, so the
+			   timer can't tell when to stop. Undo once per keydown instead and
+			   let the OS key repeat drive repetition. #73 */
+			if (c === "meta+z") {
+				puzzle.undo();
+				result = false;
+			}
+			if (c === "meta+y") {
+				puzzle.redo();
 				result = false;
 			}
 

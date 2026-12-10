@@ -1,5 +1,4 @@
 // Event.js v3.4.0
-/* global _doc:readonly */
 
 //---------------------------------------------------------------------------
 // ★UIEventsクラス イベント設定の管理を行う
@@ -62,7 +61,7 @@ ui.event = {
 		}
 
 		// onBlurにイベントを割り当てる
-		this.addEvent(_doc, "blur", this, this.onblur_func);
+		this.addEvent(window, "blur", this, this.onblur_func);
 
 		// onresizeイベントを割り当てる
 		var evname = !pzpr.env.OS.iOS ? "resize" : "orientationchange";
@@ -126,6 +125,7 @@ ui.event = {
 		}, 250);
 	},
 	onblur_func: function() {
+		ui.undotimer.stop();
 		ui.puzzle.key.keyreset();
 		ui.puzzle.mouse.mousereset();
 	},

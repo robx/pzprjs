@@ -87,6 +87,11 @@ pzpr.classmgr.makeCommon({
 			this.checkbutton(c, 1);
 			if (c) {
 				this.keyevent(c, 1);
+			} else if (e.key === "Meta") {
+				// macOS drops the keyup of a key released while Cmd is still held
+				// (e.g. Z after Cmd+Z), so treat releasing Cmd as releasing it. #73
+				this.isZ = this.isX = this.isY = false;
+				this.keyevent("meta", 1);
 			}
 
 			if (e.target === this.puzzle.canvas || this.cancelDefault) {
