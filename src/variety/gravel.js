@@ -712,6 +712,8 @@
 		gridcolor_type: "LIGHT",
 		errbcolor1: "rgb(255, 216, 216)",
 		errbcolor2: "rgb(255, 160, 160)",
+		shadecolor: "#444",
+
 		circleratio: [0.25, 0.25],
 		paint: function() {
 			this.drawBGCells();
