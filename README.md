@@ -11,9 +11,9 @@ This project is a fork of the original [sabo2/pzprjs]; it is live on [puzz.link]
 
 ### Bugs, questions, contributions
 
-Please file issues using the issue tracker if you run into any issues with pzprjs.
-Or write to `feedback at puzz.link`, or join
-[puzzlink.zulipchat.com](https://puzzlink.zulipchat.com) to discuss.
+See [CONTRIBUTING](CONTRIBUTING.md) before opening an Issue or Pull Request.
+
+You can join [puzzlink.zulipchat.com](https://puzzlink.zulipchat.com) to discuss.
 
 ### Translation
 
@@ -99,9 +99,9 @@ when submitting a pull request for a new type.
 
 There are some Japanese terms in the source code that may not be obvious.
 
-irowake: per-component coloring
-peke: cross mark
-
+- irowake: per-component coloring
+- peke: cross mark
+- hatena: question mark
 
 [sabo2/pzprjs]: https://github.com/sabo2/pzprjs
 [puzz.link]: https://puzz.link/list.html
