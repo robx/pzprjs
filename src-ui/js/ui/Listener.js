@@ -80,13 +80,24 @@ ui.listener = {
 			ut = ui.undotimer,
 			result = true;
 		if (kc.keydown) {
-			/* TimerでUndo/Redoする */
-			if (c === "ctrl+z" || c === "meta+z") {
+			// Use app-managed repetition until key-up for ctrl-y/z
+			if (c === "ctrl+z") {
 				ut.startUndo();
 				result = false;
 			}
-			if (c === "ctrl+y" || c === "meta+y") {
+			if (c === "ctrl+y") {
 				ut.startRedo();
+				result = false;
+			}
+			// For meta-y/z, defer to the operating system to re-send the keys.
+			// This is because macOS doesn't reliably send cmd-z/cmd-y key up events.
+			// Chromium patches around this, but not all browsers do (e.g. Safari). See: https://issues.chromium.org/issues/40880986
+			if (c === "meta+z") {
+				puzzle.undo();
+				result = false;
+			}
+			if (c === "meta+y" || c === "shift+meta+z") {
+				puzzle.redo();
 				result = false;
 			}
 
