@@ -619,3 +619,10 @@ nikuzuke: |-
   2. A line of cells must be part of the same region.
   3. If two cells are connected by a given diagonal line, they are part of the same region even if no orthogonal path exists between them.
   4. If two diagonal lines intersect, both lines must belong to different regions.
+transporter: |-
+  Draw lines through orthogonally adjacent cells to form a directional loop, starting at the given point.
+  1. The loop cannot branch off or cross itself.
+  2. The loop cannot go through shaded cells.
+  3. Each square clue represents a box that needs to be delivered to a destination with the same letter. A number indicates the weight of the box.
+  4. When the path reaches a box, the box must be picked up. When the path reaches a destination (gray circle), all boxes with the corresponding letter which are currently being held get delivered.
+  5. The number outside the grid is the maximum total weight that may be held at any one time.
