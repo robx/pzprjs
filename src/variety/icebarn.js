@@ -31,42 +31,25 @@
 				this.common.mouseinput.call(this);
 			}
 		},
-		mouseinput_auto: function() {
-			if (this.puzzle.playmode) {
+		autoplay_func: "lineDir",
+		mouseinputAutoEdit: function() {
+			if (this.mousestart || this.mousemove) {
 				if (this.btn === "left") {
-					if (this.mousestart || this.mousemove) {
-						this.inputLine();
-					} else if (this.mouseend && this.notInputted()) {
-						this.clickdiraux();
-					}
+					this.inputarrow_line();
 				} else if (this.btn === "right") {
-					if (this.mousestart) {
-						this.inputdiraux_mousedown();
-					} else if (this.inputData === 2 || this.inputData === 3) {
-						this.inputpeke();
-					} else if (this.mousemove) {
-						this.inputdiraux_mousemove();
+					var cell = this.getcell();
+					if (this.pid === "icebarn" || !cell.isNum()) {
+						this.inputIcebarn();
+					} else {
+						this.inputqnum();
 					}
 				}
-			} else if (this.puzzle.editmode) {
-				if (this.mousestart || this.mousemove) {
-					if (this.btn === "left") {
-						this.inputarrow_line();
-					} else if (this.btn === "right") {
-						var cell = this.getcell();
-						if (this.pid === "icebarn" || !cell.isNum()) {
-							this.inputIcebarn();
-						} else {
-							this.inputqnum();
-						}
-					}
-				} else if (
-					this.pid !== "icebarn" &&
-					this.mouseend &&
-					this.notInputted()
-				) {
-					this.inputqnum();
-				}
+			} else if (
+				this.pid !== "icebarn" &&
+				this.mouseend &&
+				this.notInputted()
+			) {
+				this.inputqnum();
 			}
 		},
 

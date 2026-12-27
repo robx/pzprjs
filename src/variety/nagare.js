@@ -12,6 +12,7 @@
 	// マウス入力系
 	MouseEvent: {
 		// オーバーライド
+		autoplay_func: "lineDir",
 		inputarrow_cell_main: function(cell, dir) {
 			cell.setQdir(cell.qdir !== dir ? dir : 0);
 		},
@@ -48,27 +49,11 @@
 				this.common.mouseinput.call(this);
 			}
 		},
-		mouseinput_auto: function() {
-			if (this.puzzle.playmode && this.btn === "right") {
-				if (this.mousestart) {
-					this.inputdiraux_mousedown();
-				} else if (this.inputData === 2 || this.inputData === 3) {
-					this.inputpeke();
-				} else if (this.mousemove) {
-					this.inputdiraux_mousemove();
-				}
-			} else if (this.puzzle.playmode && this.btn === "left") {
-				if (this.mousestart || this.mousemove) {
-					this.inputLine();
-				} else if (this.mouseend && this.notInputted()) {
-					this.clickdiraux();
-				}
-			} else if (this.puzzle.editmode) {
-				if (this.mousestart || this.mousemove) {
-					this.inputarrow_cell();
-				} else if (this.mouseend && this.notInputted()) {
-					this.inputShadeCell();
-				}
+		mouseinputAutoEdit: function() {
+			if (this.mousestart || this.mousemove) {
+				this.inputarrow_cell();
+			} else if (this.mouseend && this.notInputted()) {
+				this.inputShadeCell();
 			}
 		}
 	},
@@ -77,35 +62,22 @@
 			edit: ["border", "arrow", "empty", "info-line"],
 			play: ["line", "peke", "diraux", "shade", "info-line"]
 		},
-		mouseinput_auto: function() {
-			if (this.puzzle.playmode && this.btn === "right") {
-				if (this.mousestart) {
-					this.inputdiraux_mousedown();
-				} else if (this.inputData === 2 || this.inputData === 3) {
-					this.inputpeke();
-				} else if (this.mousemove) {
-					this.inputdiraux_mousemove();
+		clickdiraux: function() {
+			if (this.inputMode === "auto" && this.getcell().qdir > 0) {
+				this.inputShade();
+			} else {
+				this.common.clickdiraux.call(this);
+			}
+		},
+		mouseinputAutoEdit: function() {
+			if (this.mousestart || this.mousemove) {
+				if (this.isBorderMode()) {
+					this.inputborder();
+				} else {
+					this.inputarrow_cell();
 				}
-			} else if (this.puzzle.playmode && this.btn === "left") {
-				if (this.mousestart || this.mousemove) {
-					this.inputLine();
-				} else if (this.mouseend && this.notInputted()) {
-					if (this.getcell().qdir > 0) {
-						this.inputShade();
-					} else {
-						this.clickdiraux();
-					}
-				}
-			} else if (this.puzzle.editmode) {
-				if (this.mousestart || this.mousemove) {
-					if (this.isBorderMode()) {
-						this.inputborder();
-					} else {
-						this.inputarrow_cell();
-					}
-				} else if (this.mouseend && this.notInputted()) {
-					this.inputqnum();
-				}
+			} else if (this.mouseend && this.notInputted()) {
+				this.inputqnum();
 			}
 		}
 	},
