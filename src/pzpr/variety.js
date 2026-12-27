@@ -501,6 +501,7 @@
 			tontti: [0, 0, "Tonttiraja", "Tonttiraja"],
 			topo: [0, 0, "Topo", "Topo", "fillomino"],
 			trainstations: [0, 0, "Train Stations", "Train Stations"],
+			transporter: [0, 0, "Transporter", "Transporter"],
 			tren: [0, 0, "パーキング", "Tren"],
 			triplace: [0, 0, "トリプレイス", "Tri-place"],
 			trizone: [0, 0, "サントイッチ", "Trizone", "lapaz"],
