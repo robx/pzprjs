@@ -15,15 +15,6 @@
 			edit: ["number", "direc", "clear", "info-line"],
 			play: ["line", "peke", "diraux", "info-line"]
 		},
-		mouseinput_other: function() {
-			if (this.inputMode === "diraux") {
-				if (this.mousestart || this.mousemove) {
-					this.inputdiraux_mousemove();
-				} else if (this.mouseend && this.notInputted()) {
-					this.clickdiraux();
-				}
-			}
-		},
 		mouseinput_auto: function() {
 			if (this.puzzle.playmode) {
 				if (this.btn === "left") {

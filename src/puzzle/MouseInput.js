@@ -364,6 +364,9 @@ pzpr.classmgr.makeCommon({
 				case "line":
 					this.inputLine();
 					break;
+				case "diraux":
+					this.inputdiraux();
+					break;
 				case "peke":
 					this.inputpeke();
 					break;

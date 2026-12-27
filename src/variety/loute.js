@@ -139,10 +139,8 @@
 			edit: ["number", "clear"],
 			play: ["diraux", "border", "subline"]
 		},
-		mouseinput_other: function() {
-			if (this.inputMode === "diraux") {
-				this.inputarrow_cell();
-			}
+		inputdiraux: function() {
+			this.inputarrow_cell();
 		},
 		inputarrow_cell_main: function(cell, dir) {
 			var value = 1 << (dir + 1);

@@ -37,15 +37,6 @@
 					this.clickdiraux();
 				}
 			}
-		},
-		mouseinput_other: function() {
-			if (this.inputMode === "diraux") {
-				if (this.mousestart || this.mousemove) {
-					this.inputdiraux_mousemove();
-				} else if (this.mouseend && this.notInputted()) {
-					this.clickdiraux();
-				}
-			}
 		}
 	},
 	Cell: {

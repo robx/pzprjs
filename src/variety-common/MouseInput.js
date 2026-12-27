@@ -876,6 +876,14 @@ pzpr.classmgr.makeCommon({
 		// mv.inputdiraux_mousemove()                                    mousemove
 		// mv.clickdiraux()                                              click
 		//---------------------------------------------------------------------------
+		inputdiraux: function() {
+			if (this.mousestart || this.mousemove) {
+				this.inputdiraux_mousemove();
+			} else if (this.mouseend && this.notInputted()) {
+				this.clickdiraux();
+			}
+		},
+
 		inputdiraux_mousedown: function() {
 			var pos = this.getpos(0.22),
 				border = pos.getb();

@@ -11,15 +11,6 @@
 	//---------------------------------------------------------
 	// マウス入力系
 	MouseEvent: {
-		mouseinput_other: function() {
-			if (this.inputMode === "diraux") {
-				if (this.mousestart || this.mousemove) {
-					this.inputdiraux_mousemove();
-				} else if (this.mouseend && this.notInputted()) {
-					this.clickdiraux();
-				}
-			}
-		},
 		// オーバーライド
 		inputarrow_cell_main: function(cell, dir) {
 			cell.setQdir(cell.qdir !== dir ? dir : 0);

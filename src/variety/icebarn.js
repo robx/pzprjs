@@ -31,15 +31,6 @@
 				this.common.mouseinput.call(this);
 			}
 		},
-		mouseinput_other: function() {
-			if (this.inputMode === "diraux") {
-				if (this.mousestart || this.mousemove) {
-					this.inputdiraux_mousemove();
-				} else if (this.mouseend && this.notInputted()) {
-					this.clickdiraux();
-				}
-			}
-		},
 		mouseinput_auto: function() {
 			if (this.puzzle.playmode) {
 				if (this.btn === "left") {
