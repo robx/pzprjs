@@ -122,7 +122,7 @@
 			if (this.cursor.by >= this.board.minby) {
 				this.key_inputqnum(ca);
 			} else {
-				this.key_inputqnum_isowatari(ca);
+				this.key_inputqnum_transporter(ca);
 			}
 		},
 		key_inputqnum: function(ca) {
@@ -162,7 +162,7 @@
 			this.prev = cell;
 			this.cursor.draw();
 		},
-		key_inputqnum_isowatari: function(ca) {
+		key_inputqnum_transporter: function(ca) {
 			var bd = this.puzzle.board;
 			var val = this.getNewNumber(bd.capacity, ca, bd.capacity.count);
 			if (val === null) {
@@ -350,7 +350,7 @@
 
 			this.drawCapacity();
 			this.drawChassis();
-			this.drawCursor_isowatari();
+			this.drawCursor_transporter();
 		},
 		getQuesBorderColor: function(border) {
 			return border.isQuesBorder() ? this.quescolor : null;
@@ -468,7 +468,7 @@
 			g.fillText("" + bd.capacity.count, (bd.maxbx - 1) * this.bw, -this.bh);
 		},
 
-		drawCursor_isowatari: function() {
+		drawCursor_transporter: function() {
 			var isOnBoard = this.puzzle.board.minby <= this.puzzle.cursor.by;
 			var isOnIndicator = !isOnBoard;
 			this.drawCursor(true, isOnBoard && this.puzzle.editmode);
@@ -598,8 +598,8 @@
 			"checkDeadendLine+",
 
 			"checkStartid",
-			// TODO over weight limit
-			// TODO package not delivered at end
+			"checkOverCapacity",
+			"checkUndelivered",
 			"checkNoLineNumber",
 			"checkOneLoop"
 		],
@@ -616,6 +616,116 @@
 			this.checkAllCell(function(cell) {
 				return cell.isNum() && cell.lcnt === 0;
 			}, "numNoLine");
+		},
+
+		checkOverCapacity: function() {
+			if (this.getTraceErrors().capacity.length > 0) {
+				this.failcode.add("nmCapacity");
+				this.getTraceErrors().capacity.seterr(1);
+			}
+		},
+		checkUndelivered: function() {
+			if (this.getTraceErrors().deliver.length > 0) {
+				this.failcode.add("nmDeliver");
+				this.getTraceErrors().deliver.seterr(1);
+			}
+		},
+
+		getTraceErrors: function() {
+			if (this._info.trace) {
+				return this._info.trace;
+			}
+
+			var start = this.board.startpos.getc(),
+				path = start.path;
+			if (!path || path.circuits !== 1) {
+				this._info.trace = {
+					capacity: new this.klass.CellList(),
+					deliver: new this.klass.CellList()
+				};
+			} else {
+				var path1 = null,
+					path2 = null;
+
+				for (var dir = 1; dir <= 4; dir++) {
+					var pos = start.getaddr();
+					pos.movedir(dir, 1);
+
+					if (!pos.getb().isLine()) {
+						continue;
+					}
+					if (!path1) {
+						path1 = this.traceDirection(start, dir);
+					} else {
+						path2 = this.traceDirection(start, dir);
+					}
+				}
+
+				// TODO pick most relevant path
+				console.log(path1, path2);
+				if (path1.capacity.length === 0 && path1.deliver.length === 0) {
+					this._info.trace = path1;
+				} else {
+					this._info.trace = path2;
+				}
+			}
+			return this._info.trace;
+		},
+
+		traceDirection: function(start, dir) {
+			var maxweight = this.board.capacity.count;
+			var pos = start.getaddr();
+			var weight = 0;
+			var cargo = {};
+			var overlimit = new this.klass.CellList();
+
+			do {
+				pos.movedir(dir, 2);
+				var cell = pos.getc();
+				var adb = cell.adjborder;
+
+				if (cell.qchar) {
+					var key = cell.qchar + "";
+					if (cell.qnum >= 0) {
+						/* Pick up package */
+						if (!(key in cargo)) {
+							cargo[key] = new this.klass.CellList();
+						}
+						cargo[key].add(cell);
+
+						weight += cell.qnum;
+						if (weight > maxweight) {
+							overlimit.add(cell);
+						}
+					} else if (key in cargo) {
+						/* Deliver packages */
+						cargo[key].each(function(pack) {
+							weight -= pack.qnum;
+						});
+
+						cargo[key] = new this.klass.CellList();
+					}
+				}
+
+				if (cell.lcnt !== 2) {
+					break;
+				} else if (dir !== 1 && adb.bottom.isLine()) {
+					dir = 2;
+				} else if (dir !== 2 && adb.top.isLine()) {
+					dir = 1;
+				} else if (dir !== 3 && adb.right.isLine()) {
+					dir = 4;
+				} else if (dir !== 4 && adb.left.isLine()) {
+					dir = 3;
+				}
+			} while (!pos.equals(start));
+
+			var missed = new this.klass.CellList();
+			for (var key in cargo) {
+				missed.extend(cargo[key]);
+			}
+
+			return { capacity: overlimit, deliver: missed };
 		}
 	}
 });
