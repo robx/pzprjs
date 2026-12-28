@@ -426,6 +426,7 @@
     "ceNoBar.juosan": "There is an empty cell.",
     "ceNoBomb.timebomb": "A boulder is not destroyed by a bomb.",
     "ceNoBar.tateyoko": "There is an empty cell.",
+    "ceNoChar.transporter": "A number has no letter.",
     "ceNoEnd.kaidan": "A rectangle is not closed.",
     "ceNoLine.arukone": "A crossing is left blank.",
     "ceNoLine": "There is an empty cell.",

@@ -16,8 +16,6 @@
 			play: ["line", "peke", "diraux", "info-line"]
 		},
 
-		// TODO clear cell content when moving startpos
-
 		mouseinputAutoEdit: function() {
 			if (this.mouseend) {
 				this.inputEdit_end();
@@ -85,6 +83,13 @@
 			}
 			if (this.draggingSG) {
 				this.draggingSG = false;
+
+				var start = this.board.startpos.getc();
+				this.puzzle.opemgr.chainflag = true;
+				start.setQues(0);
+				start.setQchar(0);
+				start.setQnum(-1);
+
 				cell.draw();
 			}
 		},
@@ -108,11 +113,22 @@
 	// 盤面管理系
 	Cell: {
 		numberAsObject: true,
+		disInputHatena: true,
 		maxnum: 99,
 		noLP: function() {
 			return this.isEmpty();
+		},
+		prehook: {
+			qnum: function(num) {
+				return num === 0 || (num > 0 && this.board.startpos.equals(this));
+			},
+			qchar: function(num) {
+				return num && this.board.startpos.equals(this);
+			},
+			ques: function(num) {
+				return num && this.board.startpos.equals(this);
+			}
 		}
-		// TODO prevent num entry on startpos
 	},
 
 	KeyEvent: {
@@ -340,11 +356,12 @@
 			this.drawDashedGrid();
 			this.drawQuesBorders();
 
-			// TODO style clues
-			this.drawCircledNumbers();
-
 			this.drawStartpoint();
 			this.drawLines();
+
+			this.drawCellSquare();
+			this.drawCircledNumbers();
+
 			this.drawPekes();
 			this.drawBorderAuxDir();
 
@@ -359,7 +376,9 @@
 			return cell.qchar !== 0 && cell.qnum === -1 ? this.quescolor : null;
 		},
 		getCircleFillColor: function(cell) {
-			return cell.qchar !== 0 && cell.qnum === -1 ? "lightgray" : null;
+			return cell.qchar !== 0 && cell.qnum === -1
+				? "rgba(167,167,167,0.5)"
+				: null;
 		},
 		getBGCellColor: function(cell) {
 			if ((cell.error || cell.qinfo) === 1) {
@@ -380,6 +399,27 @@
 				text += this.getNumberTextCore_letter(canum);
 			}
 			return text;
+		},
+
+		drawCellSquare: function() {
+			var g = this.vinc("cell_square", "crispEdges", true);
+
+			var rw = this.bw * 0.8 - 1;
+			var rh = this.bh * 0.8 - 1;
+
+			g.lineWidth = 1;
+			g.strokeStyle = "black";
+			g.fillStyle = "rgba(255,255,255,0.5)";
+			var clist = this.range.cells;
+			for (var i = 0; i < clist.length; i++) {
+				var cell = clist[i];
+				g.vid = "c_sq_" + cell.id;
+				if (cell.qnum !== -1 && cell.qchar) {
+					g.shapeRectCenter(cell.bx * this.bw, cell.by * this.bh, rw, rh);
+				} else {
+					g.vhide();
+				}
+			}
 		},
 
 		drawStartpoint: function() {
@@ -595,6 +635,7 @@
 			"checkLineExist",
 			"checkCrossLine",
 			"checkBranchLine",
+			"checkNumberHasLetter",
 			"checkDeadendLine+",
 
 			"checkStartid",
@@ -603,6 +644,12 @@
 			"checkNoLineNumber",
 			"checkOneLoop"
 		],
+
+		checkNumberHasLetter: function() {
+			this.checkAllCell(function(cell) {
+				return cell.isNum() && cell.qchar === 0;
+			}, "ceNoChar");
+		},
 
 		checkStartid: function() {
 			var start = this.board.startpos.getc();
@@ -661,9 +708,12 @@
 					}
 				}
 
-				// TODO pick most relevant path
-				console.log(path1, path2);
-				if (path1.capacity.length === 0 && path1.deliver.length === 0) {
+				if (
+					!path2 ||
+					path1.deliver.length < path2.deliver.length ||
+					(path1.deliver.length === path2.deliver.length &&
+						path1.capacity.length < path2.capacity.length)
+				) {
 					this._info.trace = path1;
 				} else {
 					this._info.trace = path2;
