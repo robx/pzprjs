@@ -12,8 +12,33 @@
 	MouseEvent: {
 		use: true,
 		inputModes: {
-			edit: ["number", "empty", "clear", "info-line"],
+			edit: ["number", "letter", "letter-", "empty", "clear", "info-line"],
 			play: ["line", "peke", "diraux", "info-line"]
+		},
+		mouseinput_other: function() {
+			if (this.inputMode.indexOf("letter") === 0 && this.mousestart) {
+				this.inputqchar();
+			}
+		},
+
+		inputqchar: function() {
+			var cell = this.getcell();
+			if (cell.isnull) {
+				return;
+			}
+
+			if (cell !== this.cursor.getc()) {
+				this.setcursor(cell);
+			} else {
+				var val = cell.qchar;
+				if (this.btn === "left") {
+					val = val < 52 ? val + 1 : 0;
+				} else {
+					val = val > 0 ? val - 1 : 52;
+				}
+				cell.setQchar(val);
+				cell.draw();
+			}
 		},
 
 		mouseinputAutoEdit: function() {
@@ -100,11 +125,9 @@
 			if (cell.isnull || cell === this.mouseCell) {
 				return;
 			}
-			if (this.puzzle.editmode) {
-				cell.setQnum(-1);
-			}
-			cell.setQans(0);
-			cell.setQsub(0);
+			cell.setQnum(-1);
+			cell.setQues(0);
+			cell.setQchar(0);
 			cell.draw();
 		}
 	},
@@ -128,6 +151,10 @@
 			ques: function(num) {
 				return num && this.board.startpos.equals(this);
 			}
+		},
+		setValid: function(val) {
+			this.setQchar(0);
+			this.common.setValid.call(this, val);
 		}
 	},
 
@@ -344,6 +371,7 @@
 		gridcolor_type: "DLIGHT",
 
 		enablebcolor: true,
+		irowake: true,
 
 		shadecolor: "rgb(80, 80, 80)",
 
