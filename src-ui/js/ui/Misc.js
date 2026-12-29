@@ -251,6 +251,7 @@ function toBGimage(pid) {
 		"tilecity",
 		"timebomb",
 		"tjunction",
+		"transporter",
 		"trizone",
 		"tontonbeya",
 		"topo",
