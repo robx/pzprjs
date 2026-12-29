@@ -298,7 +298,7 @@
 			this.rect = {
 				bx1: bd.maxbx - 3.15,
 				by1: -1.8,
-				bx2: bd.maxbx - 0.15,
+				bx2: bd.maxbx,
 				by2: -0.2
 			};
 		},
@@ -388,6 +388,7 @@
 			this.drawLines();
 
 			this.drawCellSquare();
+			this.drawPackageNumbers();
 			this.drawCircledNumbers();
 
 			this.drawPekes();
@@ -396,6 +397,15 @@
 			this.drawCapacity();
 			this.drawChassis();
 			this.drawCursor_transporter();
+		},
+		drawPackageNumbers: function() {
+			this.vinc("cell_package", "auto");
+			this.drawNumbers_com(
+				this.getPackageNumberText,
+				this.getQuesNumberColor,
+				"cell_pkg_",
+				{ ratio: 0.5 }
+			);
 		},
 		getQuesBorderColor: function(border) {
 			return border.isQuesBorder() ? this.quescolor : null;
@@ -417,16 +427,21 @@
 			return null;
 		},
 		getQuesNumberText: function(cell) {
-			var text = "",
-				canum = cell.qchar,
+			return cell.qnum < 0 && cell.qchar
+				? this.getNumberTextCore_letter(cell.qchar)
+				: "";
+		},
+		getPackageNumberText: function(cell) {
+			var canum = cell.qchar,
 				num = cell.qnum;
 			if (num >= 0) {
-				text = num.toString(10);
+				var text = num.toString(10);
+				if (canum !== 0) {
+					text += this.getNumberTextCore_letter(canum);
+				}
+				return text;
 			}
-			if (canum !== 0) {
-				text += this.getNumberTextCore_letter(canum);
-			}
-			return text;
+			return "";
 		},
 
 		drawCellSquare: function() {
@@ -533,7 +548,11 @@
 			g.font = ((this.ch * 0.66) | 0) + "px " + this.fontfamily;
 			g.textAlign = "right";
 			g.textBaseline = "middle";
-			g.fillText("" + bd.capacity.count, (bd.maxbx - 1) * this.bw, -this.bh);
+			g.fillText(
+				"Max.    " + bd.capacity.count,
+				bd.maxbx * this.bw - this.lw,
+				-this.bh
+			);
 		},
 
 		drawCursor_transporter: function() {
